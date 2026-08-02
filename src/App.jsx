@@ -9,14 +9,18 @@ import Footer from './components/Footer';
 
 function App() {
   const [preloaderComplete, setPreloaderComplete] = useState(false);
+  const [navReady, setNavReady] = useState(false);
 
   return (
     <main>
-      <Hero onPreloadComplete={() => setPreloaderComplete(true)} />
-      
+      <Hero
+        onPreloadComplete={() => setPreloaderComplete(true)}
+        onScrambleComplete={() => setNavReady(true)}
+      />
+      <Navbar show={navReady} />
+
       {preloaderComplete && (
         <div className="animate-fade-in-up">
-          <Navbar />
           <About />
           <Services />
           <Project />

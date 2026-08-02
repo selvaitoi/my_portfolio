@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import centerImage from '../assets/hero_assets/hero_center.png';
 import resumePdf from '../assets/resume/Selva Sivam B - Resume.pdf';
 
-const Hero = ({ onPreloadComplete }) => {
+const Hero = ({ onPreloadComplete, onScrambleComplete }) => {
   const [text, setText] = useState('SELVA.DEV');
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, visible: false });
   const containerRef = useRef(null);
@@ -69,6 +69,7 @@ const Hero = ({ onPreloadComplete }) => {
 
         if (iterations >= target.length) {
           clearInterval(intervalId);
+          if (onScrambleComplete) onScrambleComplete();
 
           // GSAP Animation Sequence
           const tl = gsap.timeline({

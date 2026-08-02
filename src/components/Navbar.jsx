@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 
-const Navbar = () => {
+const Navbar = ({ show: initialShow = false }) => {
   const [show, setShow] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Trigger initial slide down animation
   useEffect(() => {
-    const timer = setTimeout(() => setShow(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
+    if (initialShow) setShow(true);
+  }, [initialShow]);
 
   useEffect(() => {
     const controlNavbar = () => {
