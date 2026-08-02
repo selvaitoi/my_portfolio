@@ -1,132 +1,116 @@
-import { useState, useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
+import contactBg from '../assets/contact/getintouch.avif';
 
-gsap.registerPlugin(ScrollTrigger);
+const ContactSection = () => {
+    return (
+        <div id="contact" className="relative min-h-[70vh] text-white font-sans flex items-center overflow-hidden [clip-path:inset(0)]">
 
-const Contact = () => {
-  const sectionRef = useRef(null);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+            {/* Background Image */}
+            <div
+                className="fixed top-0 left-0 w-full h-[100vh] z-0 bg-cover bg-center"
+                style={{ backgroundImage: `url(${contactBg})` }}
+            />
+            
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 bg-black/70 z-0 pointer-events-none"></div>
 
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "bottom bottom",
-        pin: true,
-        pinSpacing: false, // Allows the next section (Footer) to slide over!
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
+            <div className="w-full max-w-7xl mx-auto px-6 md:px-16 py-12 flex flex-col lg:flex-row gap-20 lg:gap-32 relative z-10">
+                
+                {/* Left Side: Contact Info */}
+                <div className="w-full lg:w-5/12 flex flex-col justify-start">
+                    <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-800 drop-shadow-2xl mb-16">
+                        Get in touch
+                    </h2>
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+                    <div className="flex flex-col gap-10">
+                        {/* Email */}
+                        <div className="hidden md:block">
+                            <p className="text-gray-400 text-sm mb-2">Email:</p>
+                            <p className="text-xl tracking-wide">contact.selvasivam@gmail.com</p>
+                        </div>
 
-  const handleSend = (e) => {
-    e.preventDefault();
-    const { name, email, message } = formData;
-    if (!name || !message) return alert("Please fill in your name and message.");
+                        {/* Phone */}
+                        <div className="hidden md:block">
+                            <p className="text-gray-400 text-sm mb-2">Phone:</p>
+                            <p className="text-xl tracking-wide">+91 7010044228</p>
+                        </div>
 
-    // Using 91 as country code assuming India based on the 10-digit number.
-    const text = `Hello Selva!%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
-    window.open(`https://wa.me/917010044228?text=${text}`, '_blank');
-  };
 
-  return (
-    <div id="contact" className="relative z-20 w-full mt-[-100vh] bg-white">
-      <section 
-        ref={sectionRef} 
-        className="w-full bg-zinc-950 rounded-t-[40px] border-t border-white/10 min-h-screen flex flex-col items-center justify-center py-32 px-4 overflow-hidden"
-      >
-          
-          {/* Big Bold Background Font */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
-            <h1 className="text-[25vw] font-black text-white whitespace-nowrap tracking-tighter">
-                CONNECT
-            </h1>
-        </div>
 
-        {/* Foreground Title */}
-        <h2 className="text-[12vw] md:text-[8vw] font-black text-white tracking-tighter leading-none mb-16 uppercase text-center relative z-10">
-            Let's Talk
-        </h2>
-
-      
-
-        {/* Big logos with white borders */}
-        <div className="flex flex-nowrap sm:flex-wrap justify-center gap-4 md:gap-10 w-full max-w-[95vw] md:max-w-[90vw] relative z-10">
-            {/* WhatsApp */}
-            <a href="https://wa.me/917010044228" target="_blank" rel="noreferrer" className="w-14 h-14 sm:w-20 sm:h-20 md:w-[16vw] md:h-[16vw] max-w-[220px] max-h-[220px] rounded-full border-2 md:border-[3px] border-white flex items-center justify-center transition-all duration-500 hover:scale-[1.05] group bg-transparent hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] shrink-0">
-                <svg className="w-1/2 h-1/2 text-white group-hover:text-black transition-colors duration-500" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-            </a>
-
-            {/* Email */}
-            <a href="mailto:contact.selvasivam@gmail.com" className="w-14 h-14 sm:w-20 sm:h-20 md:w-[16vw] md:h-[16vw] max-w-[220px] max-h-[220px] rounded-full border-2 md:border-[3px] border-white flex items-center justify-center transition-all duration-500 hover:scale-[1.05] group bg-transparent hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] shrink-0">
-                <svg className="w-1/2 h-1/2 text-white group-hover:text-black transition-colors duration-500" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                </svg>
-            </a>
-
-            {/* LinkedIn */}
-            <a href="https://linkedin.com/in/selva-sivam-b-30943b301" target="_blank" rel="noreferrer" className="w-14 h-14 sm:w-20 sm:h-20 md:w-[16vw] md:h-[16vw] max-w-[220px] max-h-[220px] rounded-full border-2 md:border-[3px] border-white flex items-center justify-center transition-all duration-500 hover:scale-[1.05] group bg-transparent hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] shrink-0">
-                <svg className="w-1/2 h-1/2 text-white group-hover:text-black transition-colors duration-500" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-            </a>
-
-            {/* GitHub */}
-            <a href="https://github.com/selvasivam" target="_blank" rel="noreferrer" className="w-14 h-14 sm:w-20 sm:h-20 md:w-[16vw] md:h-[16vw] max-w-[220px] max-h-[220px] rounded-full border-2 md:border-[3px] border-white flex items-center justify-center transition-all duration-500 hover:scale-[1.05] group bg-transparent hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] shrink-0">
-                <svg className="w-1/2 h-1/2 text-white group-hover:text-black transition-colors duration-500" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                </svg>
-            </a>
-        </div>
-          {/* Contact Form */}
-        <div className="w-full max-w-2xl relative z-10 mt-24">
-            <form onSubmit={handleSend} className="flex flex-col gap-6">
-                <div className="flex flex-col md:flex-row gap-6">
-                    <input 
-                        type="text" 
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Your Name" 
-                        required
-                        className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-white/40 focus:outline-none focus:border-white/50 focus:bg-zinc-900 transition-all"
-                    />
-                    <input 
-                        type="email" 
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="Your Email" 
-                        className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-white/40 focus:outline-none focus:border-white/50 focus:bg-zinc-900 transition-all"
-                    />
+                        {/* Follow Us */}
+                        <div className="mt-4 flex flex-col items-center md:items-start">
+                            <p className="text-gray-400 text-sm mb-4">Follow us</p>
+                            <div className="flex items-center justify-center md:justify-start gap-3">
+                                <a href="https://wa.me/917010044228" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://linkedin.com/in/selva-sivam-b-30943b301" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                        <rect width="4" height="12" x="2" y="9"/>
+                                        <circle cx="4" cy="4" r="2"/>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/selvasivam" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <textarea 
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Your Message" 
-                    required
-                    rows="4"
-                    className="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-white/40 focus:outline-none focus:border-white/50 focus:bg-zinc-900 transition-all resize-none"
-                />
-                <button 
-                    type="submit" 
-                    className="bg-white text-black font-bold uppercase tracking-widest py-5 rounded-xl hover:bg-zinc-200 transition-colors hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
-                >
-                    Send
-                </button>
-            </form>
+
+                {/* Right Side: Contact Form */}
+                <div className="w-full lg:w-7/12 flex flex-col lg:pt-4">
+                    <form className="flex flex-col gap-8 w-full" onSubmit={(e) => e.preventDefault()}>
+                        
+                        {/* Name and Email Row */}
+                        <div className="flex flex-col md:flex-row gap-6 w-full">
+                            <div className="flex flex-col gap-3 w-full md:w-1/2">
+                                <label className="text-sm text-gray-300 font-medium">Your Name</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="Your full name" 
+                                    className="w-full bg-[#111] text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all placeholder:text-gray-600 border border-transparent"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-3 w-full md:w-1/2">
+                                <label className="text-sm text-gray-300 font-medium">Email address</label>
+                                <input 
+                                    type="email" 
+                                    placeholder="Your email address" 
+                                    className="w-full bg-[#111] text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all placeholder:text-gray-600 border border-transparent"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Message */}
+                        <div className="flex flex-col gap-3 w-full">
+                            <label className="text-sm text-gray-300 font-medium">Message</label>
+                            <textarea 
+                                placeholder="Write something...." 
+                                rows="7"
+                                className="w-full bg-[#111] text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all placeholder:text-gray-600 border border-transparent resize-none"
+                            ></textarea>
+                        </div>
+
+                        {/* Submit Button */}
+                        <button 
+                            type="submit" 
+                            className="w-full bg-white text-black font-semibold rounded-xl py-4 hover:bg-gray-200 transition-colors mt-2"
+                        >
+                            Send Message
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
         </div>
-      </section>
-    </div>
-  );
+    );
 };
 
-export default Contact;
+export default ContactSection;
