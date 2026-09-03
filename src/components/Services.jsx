@@ -3,23 +3,10 @@ import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import greenImg from '../assets/service/green.png'
-import orangeImg from '../assets/service/orange.png';
-import purpleImg from '../assets/service/purple.png';
-import redImg from '../assets/service/red.png';
-import whiteImg from '../assets/service/white.png';
-import yellowImg from '../assets/service/yellow.png'
+import { serviceCards as servicesData } from '../data/services';
+
 
 gsap.registerPlugin(ScrollTrigger);
-
-const servicesData = [
-  { img: greenImg, bgColor: '#648c11', title: 'IAM & Security Engineering', desc: 'OAuth2/OIDC, SSO, MFA, OPA policy enforcement, and zero-trust architecture for enterprise platforms.', tag: 'Cybersecurity' },
-  { img: orangeImg, bgColor: '#ff4500', title: 'Backend API Development', desc: 'Scalable backend services in Go, Node.js, and Nest.js with multi-tenant SaaS architecture.', tag: 'Backend' },
-  { img: purpleImg, bgColor: '#000080', title: 'Full Stack Web Applications', desc: 'End-to-end Next.js and React applications backed by robust TypeScript server-side logic.', tag: 'Full Stack' },
-  { img: redImg, bgColor: '#ff0000', title: 'AI & Agentic Pipelines', desc: 'Intelligent AI services with LangGraph, FastAPI, DistilBERT NLP, and multi-stage agentic workflows.', tag: 'AI Engineering' },
-  { img: yellowImg, bgColor: '#c9a800', title: 'DevOps & Cloud Infrastructure', desc: 'Docker containerization, GitHub Actions CI/CD, and Azure cloud deployments for production services.', tag: 'DevOps' },
-  { img: whiteImg, bgColor: '#555555', title: 'Technical Team Leadership', desc: '30% efficiency gains, 45% bug reduction — Agile team leadership, code reviews, and mentoring.', tag: 'Leadership' },
-];
 
 const Services = () => {
   const sectionRef = useRef(null);
@@ -156,7 +143,7 @@ const Services = () => {
     <section 
       id="service"
       ref={sectionRef} 
-      className="relative w-full h-screen bg-white text-black overflow-hidden flex items-center justify-center md:[perspective:1000px]"
+      className="relative w-full h-[100dvh] bg-white text-black overflow-hidden flex items-center justify-center md:[perspective:1000px]"
     >
       {/* Dynamic Light Background Colors */}
       {servicesData.map((s, i) => (
@@ -203,6 +190,8 @@ const Services = () => {
             <div className="w-full h-[62%] rounded-[20px] overflow-hidden relative z-10 shrink-0">
               <img
                 src={s.img}
+                loading="lazy"
+                decoding="async"
                 alt={s.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />

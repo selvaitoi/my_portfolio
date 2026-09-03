@@ -1,36 +1,24 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReveal } from '../hooks/useReveal';
+import { useHeroImageRef } from '../context/heroImageContextValue';
+import { testimonials, initialsOf } from '../data/testimonials';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const cardsData = [
-    {
-        image: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200',
-        name: 'Rajan Krishnan',
-        handle: '@rakrishnan_dev',
-    },
-    {
-        image: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200',
-        name: 'Priya Nair',
-        handle: '@priyanair_tech',
-    },
-    {
-        image: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60',
-        name: 'Arun Mehta',
-        handle: '@arunmehta_lead',
-    },
-    {
-        image: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=60',
-        name: 'Deepa Suresh',
-        handle: '@deepa_itoi',
-    },
-];
+const cardsData = testimonials;
 
 const CreateCard = ({ card }) => (
     <div className="p-4 rounded-lg mx-4 shadow hover:shadow-lg transition-all duration-200 w-72 shrink-0 bg-white border border-gray-100">
         <div className="flex gap-2">
-            <img className="size-11 rounded-full object-cover" src={card.image} alt="User Image" />
+            <div
+                aria-hidden="true"
+                className="size-11 rounded-full shrink-0 flex items-center justify-center font-bold text-sm text-white"
+                style={{ backgroundColor: card.accent }}
+            >
+                {initialsOf(card.name)}
+            </div>
             <div className="flex flex-col">
                 <div className="flex items-center gap-1">
                     <p className="font-medium text-sm">{card.name}</p>
@@ -41,18 +29,22 @@ const CreateCard = ({ card }) => (
                 <span className="text-xs text-slate-500">{card.handle}</span>
             </div>
         </div>
-        <p className="text-sm py-4 text-gray-800">Selva's technical leadership and delivery quality have set a new benchmark for our team.</p>
+        <p className="text-sm py-4 text-gray-800">{card.quote}</p>
     </div>
 );
 
 const Welcome = () => {
   const sectionRef = useRef(null);
+  const heroImageRef = useHeroImageRef();
+  useReveal(sectionRef);
 
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
-      const heroImgNode = document.querySelector("#hero-image");
-      
-      if (heroImgNode) {
+      const heroImgNode = heroImageRef?.current;
+      if (!heroImgNode) return;
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
         // Timeline for the scroll transition
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -98,19 +90,23 @@ const Welcome = () => {
           opacity: 0.15, // Keep it subtle like a watermark
           ease: "power2.out"
         }, 0);
-      }
+      });
 
-
+      // Reduced motion: no scroll transition, but the watermark text must still
+      // be visible since its animated start state is opacity 0.
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set('.welcome-huge-text', { opacity: 0.15, y: 0, scale: 1 });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [heroImageRef]);
 
   return (
     <section 
       id="about"
       ref={sectionRef} 
-      className="relative w-full h-[200vh] bg-transparent text-black flex flex-col items-center justify-start overflow-hidden pointer-events-none"
+      className="relative w-full h-[200dvh] bg-transparent text-black flex flex-col items-center justify-start overflow-hidden pointer-events-none"
     >
       {/* Subtle Noise Texture */}
       <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
@@ -122,7 +118,7 @@ const Welcome = () => {
       </div>
 
       {/* ---------------- SCREEN 1: WELCOME TEXT ---------------- */}
-      <div className="w-full h-screen text-center z-10 flex flex-col items-center justify-center relative">
+      <div className="w-full h-[100dvh] text-center z-10 flex flex-col items-center justify-center relative">
         <h2 className="welcome-huge-text text-[28vw] sm:text-[20vw] md:text-[14vw] font-black uppercase tracking-tighter text-black leading-none whitespace-nowrap px-4">
           WELCOME
         </h2>
@@ -132,13 +128,13 @@ const Welcome = () => {
       </div>
 
       {/* ---------------- SCREEN 2: TESTIMONIALS ---------------- */}
-      <div className="w-full h-screen z-20 flex flex-col justify-center gap-8 md:gap-12 relative bg-white pointer-events-auto">
+      <div className="w-full h-[100dvh] z-20 flex flex-col justify-center gap-8 md:gap-12 relative bg-white pointer-events-auto">
           {/* Solid gradient to blend the transition from Screen 1 */}
           <div className="absolute -top-32 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
           
           <div className="text-center z-30">
-             <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-black mb-2" data-aos="fade-up">Client Love</h3>
-             <p className="text-zinc-500 font-medium" data-aos="fade-up" data-aos-delay="100">What people are saying</p>
+             <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-black mb-2" data-reveal>Client Love</h3>
+             <p className="text-zinc-500 font-medium" data-reveal data-reveal-delay="100">What people are saying</p>
           </div>
 
           <div className="flex flex-col gap-6">

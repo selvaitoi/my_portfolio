@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import portfolioImg from '../assets/Portfolio/Portfolio.png';
+import portfolioImg from '../assets/Portfolio/Portfolio.webp';
+import { useReveal } from '../hooks/useReveal';
 
 const Portfolio = () => {
   const sectionRef = useRef(null);
+  useReveal(sectionRef);
   const cropBoxRef = useRef(null);
   const holeRectRef = useRef(null);
 
@@ -86,7 +88,7 @@ const Portfolio = () => {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
         <h1
           className="text-[18vw] font-black text-white leading-none tracking-tighter"
-          data-aos="fade-up"
+          data-reveal
         >
           PO
           <span className="text-transparent [-webkit-text-stroke:4px_white]">R</span>
@@ -102,6 +104,9 @@ const Portfolio = () => {
         <div className="relative w-full max-w-sm md:max-w-md flex justify-center z-20">
           <img
             src={portfolioImg}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             alt="Portfolio Portrait"
             className="w-full h-auto border-4 border-white shadow-2xl"
           />
@@ -113,7 +118,7 @@ const Portfolio = () => {
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full h-screen ${bgColor} transition-colors duration-500 overflow-hidden flex items-center justify-center cursor-crosshair`}
+      className={`relative w-full h-[100dvh] ${bgColor} transition-colors duration-500 overflow-hidden flex items-center justify-center cursor-crosshair`}
     >
 
       {/* 1. Base Layer -> Original sharp portfolio */}

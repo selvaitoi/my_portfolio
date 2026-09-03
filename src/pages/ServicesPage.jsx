@@ -1,63 +1,8 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import greenImg from '../assets/service/green.png';
-import orangeImg from '../assets/service/orange.png';
-import purpleImg from '../assets/service/purple.png';
-import redImg from '../assets/service/red.png';
-import whiteImg from '../assets/service/white.png';
-import yellowImg from '../assets/service/yellow.png';
+import { services } from '../data/services';
 
-const services = [
-  {
-    img: greenImg,
-    bgColor: '#648c11',
-    title: 'IAM & Security Engineering',
-    tag: 'Cybersecurity',
-    desc: 'Design and implement Identity & Access Management systems — SSO, MFA, OAuth2/OIDC, and Policy-Based Access Control using OPA. OWASP-aligned security practices for production-grade applications.',
-    features: ['OAuth2 / OIDC', 'SSO & MFA', 'OPA / PBAC', 'Ory Kratos/Hydra', 'Zero-Trust Architecture'],
-  },
-  {
-    img: orangeImg,
-    bgColor: '#ff4500',
-    title: 'Backend API Development',
-    tag: 'Backend',
-    desc: 'Scalable, production-grade backend services using Go, Node.js, Nest.js, and FastAPI. Multi-tenant architectures, RESTful API design, JWT authentication, and database-optimized query patterns.',
-    features: ['Go / Node.js', 'RESTful APIs', 'Multi-tenant SaaS', 'JWT / Auth', 'PostgreSQL & Redis'],
-  },
-  {
-    img: purpleImg,
-    bgColor: '#000080',
-    title: 'Full Stack Web Applications',
-    tag: 'Full Stack',
-    desc: 'End-to-end web applications with Next.js and React frontends backed by robust server-side logic. From SaaS dashboards to enterprise platforms — built for performance and scale.',
-    features: ['Next.js / React', 'TypeScript', 'Nest.js', 'CI/CD Pipelines', 'Docker & GitHub Actions'],
-  },
-  {
-    img: redImg,
-    bgColor: '#ff0000',
-    title: 'AI & Agentic Pipelines',
-    tag: 'AI Engineering',
-    desc: 'Build intelligent AI-powered services using LangGraph, FastAPI, and Python. Multi-stage agentic pipelines for threat analysis, NLP classification, and ML model integration with HuggingFace Transformers.',
-    features: ['LangGraph', 'FastAPI', 'DistilBERT / NLP', 'Ollama / LLMs', 'Python ML Services'],
-  },
-  {
-    img: yellowImg,
-    bgColor: '#c9a800',
-    title: 'DevOps & Cloud Infrastructure',
-    tag: 'DevOps',
-    desc: 'Containerize and deploy services with Docker and GitHub Actions CI/CD pipelines. Azure cloud deployments, environment configuration, and infrastructure-as-code for reliable, repeatable deployments.',
-    features: ['Docker', 'GitHub Actions', 'CI/CD Pipelines', 'Azure', 'Infrastructure Setup'],
-  },
-  {
-    img: whiteImg,
-    bgColor: '#555555',
-    title: 'Technical Team Leadership',
-    tag: 'Leadership',
-    desc: 'Cross-functional engineering team leadership with proven results — 30% efficiency improvement, 45% bug reduction via code reviews, and junior developer mentoring through pair programming and technical training.',
-    features: ['Agile Workflow', 'Code Reviews', 'Mentoring', 'Stakeholder Comms', 'Architecture Planning'],
-  },
-];
 
 const ServicesPage = () => {
   const navigate = useNavigate();
@@ -67,7 +12,7 @@ const ServicesPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white font-sans">
+    <div className="min-h-[100dvh] bg-zinc-950 text-white font-sans">
 
       {/* Header */}
       <div className="sticky top-0 z-50 bg-zinc-950/90 backdrop-blur-md border-b border-white/5 px-6 py-4 flex items-center justify-between">
@@ -106,6 +51,8 @@ const ServicesPage = () => {
               <div className="w-full h-56 overflow-hidden relative">
                 <img
                   src={s.img}
+                  loading="lazy"
+                  decoding="async"
                   alt={s.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

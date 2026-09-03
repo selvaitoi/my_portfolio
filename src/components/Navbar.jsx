@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { scrollToSection } from '../lib/lenisInstance';
 
 const Navbar = () => {
   const navRef = useRef(null);
@@ -8,7 +9,7 @@ const Navbar = () => {
   
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({ name: '', role: '', message: '' });
 
@@ -19,28 +20,50 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
+    // Read scroll from a ref and only setState when the direction actually flips,
+    // so this re-renders on flip instead of on every scroll frame. ScrollTrigger
+    // already drives its own RAF loop off Lenis; adding React state per frame there
+    // is what made scrolling stutter.
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setShowNavbar(false); // Scroll down -> hide
-      } else {
-        setShowNavbar(true);  // Scroll up -> show
-      }
-      setLastScrollY(currentScrollY);
+      const shouldShow = !(currentScrollY > lastScrollY.current && currentScrollY > 100);
+      lastScrollY.current = currentScrollY;
+      setShowNavbar((prev) => (prev === shouldShow ? prev : shouldShow));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const handleFeedbackSubmit = (e) => {
     e.preventDefault();
-    alert("Testimonial added! Thank you.");
+    // There is no backend, so hand the testimonial to the mail client rather
+    // than claiming it was saved and discarding it.
+    const { name, role, message } = formData;
+    const subject = `Testimonial from ${name}`;
+    const body = `${message}\n\n---\n${name}\n${role}`;
+    window.location.href =
+      `mailto:contact.selvasivam@gmail.com?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
     setIsModalOpen(false);
     setFormData({ name: '', role: '', message: '' });
   };
 
-  const navLinks = ["Home", "About", "Portfolio", "Service", "Contact"];
+  // Label -> section id. Kept explicit so a label can be reworded without
+  // silently breaking the anchor it points at.
+  const navLinks = [
+    { label: "Home", id: "home" },
+    { label: "About", id: "about" },
+    { label: "Portfolio", id: "portfolio" },
+    { label: "Service", id: "service" },
+    { label: "Contact", id: "contact" },
+  ];
+
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    scrollToSection(id);
+  };
 
   return (
     <>
@@ -64,12 +87,13 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link, index) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => handleNavClick(e, link.id)}
               ref={(el) => (linksRef.current[index] = el)}
               className="relative text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-white transition-colors duration-300 group"
             >
-              {link}
+              {link.label}
               <span className="absolute left-0 -bottom-1.5 w-0 h-[2px] bg-[#facc15] rounded-full transition-all duration-300 group-hover:w-full"></span>
             </a>
           ))}
@@ -109,12 +133,12 @@ const Navbar = () => {
       >
         {navLinks.map((link) => (
           <a
-            key={`mobile-${link}`}
-            href={`#${link.toLowerCase()}`}
-            onClick={() => setIsMobileMenuOpen(false)}
+            key={`mobile-${link.id}`}
+            href={`#${link.id}`}
+            onClick={(e) => handleNavClick(e, link.id)}
             className="text-4xl font-black text-gray-400 hover:text-[#facc15] transition-colors duration-300"
           >
-            {link}
+            {link.label}
           </a>
         ))}
       </div>
@@ -155,7 +179,7 @@ const Navbar = () => {
                 type="submit" 
                 className="w-full bg-[#facc15] text-black font-bold uppercase tracking-widest py-4 rounded-xl mt-2 hover:bg-white transition-colors"
               >
-                Submit Feedback
+                Send Testimonial
               </button>
             </form>
             

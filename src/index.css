@@ -1,14 +1,47 @@
 @import "tailwindcss";
 
+/*
+ * Geist is self-hosted via the CDN-served variable font rather than linked from
+ * Google Fonts. The previous stack declared "Inter" but never loaded it, so the
+ * site silently rendered in system-ui.
+ */
+@font-face {
+  font-family: "Geist";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #000;
+  background-color: #09090b;
   color: #fff;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Global reduced-motion guard.
+ *
+ * This page runs several always-on CSS animations (hero text roll, testimonial
+ * marquees, marching-ants selection border). GSAP work is gated per component
+ * via gsap.matchMedia; this covers the pure-CSS half so nothing loops for users
+ * who asked for stillness.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

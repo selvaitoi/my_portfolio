@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 
 const Preloader = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [flash, setFlash] = useState(false);
-  const [showText, setShowText] = useState(false);
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -14,16 +13,17 @@ const Preloader = () => {
     const t2 = setTimeout(() => setFlash(false), 500);
     const t3 = setTimeout(() => setFlash(true), 700);
     const t4 = setTimeout(() => setFlash(false), 780);
-    const t5 = setTimeout(() => setShowText(true), 900);
-    const t6 = setTimeout(() => setIsLoading(false), 1800);
+    const t5 = setTimeout(() => setIsLoading(false), 1800);
 
-    return () => [t1, t2, t3, t4, t5, t6].forEach(clearTimeout);
+    return () => [t1, t2, t3, t4, t5].forEach(clearTimeout);
   }, []);
 
   // Canvas thunder wave
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Skip the RAF loop entirely under reduced motion.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -87,7 +87,7 @@ const Preloader = () => {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: 'easeInOut' }}
-          className="fixed inset-0 w-full h-screen z-[100000] flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 w-full h-[100dvh] z-[100000] flex items-center justify-center overflow-hidden"
           style={{ background: '#09090b' }}
         >
           {/* Flash overlay */}

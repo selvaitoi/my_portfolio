@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useMotionValueEvent } from 'framer-motion';
+import { useReveal } from '../hooks/useReveal';
 
 const stepsData = [
   {
@@ -55,8 +56,8 @@ const TagCard = ({ number, title, text, className, aosType, aosDelay, pathLength
   return (
     <div
       ref={ref}
-      data-aos={aosType || 'fade-up'}
-      data-aos-delay={aosDelay}
+      data-reveal={(aosType || '').replace('fade-', '').replace('in', 'fade')}
+      data-reveal-delay={aosDelay}
       className={`w-72 sm:w-80 rounded-[2rem] p-2 relative flex flex-col items-center hover:scale-[1.02] transition-all duration-700 z-10 ${className} ${
         isActive
           ? 'bg-[#ff2a2a] border-red-400 shadow-[0_20px_50px_rgba(255,42,42,0.4)]'
@@ -85,6 +86,8 @@ const TagCard = ({ number, title, text, className, aosType, aosDelay, pathLength
 
 const HowIWork = () => {
   const containerRef = useRef(null);
+  const scopeRef = useRef(null);
+  useReveal(scopeRef);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -94,7 +97,7 @@ const HowIWork = () => {
   const pathLength = useSpring(scrollYProgress, { stiffness: 60, damping: 20, restDelta: 0.001 });
 
   return (
-    <div id="process" className="w-full font-sans relative z-10">
+    <div ref={scopeRef} id="process" className="w-full font-sans relative z-10">
 
       {/* ── RED HEADER BAND ── */}
       <div className="bg-[#ff2a2a] pt-20 pb-40 px-6 md:px-12 w-full relative overflow-hidden">
@@ -111,7 +114,7 @@ const HowIWork = () => {
           </svg>
         </div>
 
-        <div data-aos="fade-up" className="max-w-6xl mx-auto">
+        <div data-reveal className="max-w-6xl mx-auto">
           <div className="inline-block border border-red-300/60 rounded-full px-5 py-1.5 text-sm text-white/80 font-bold mb-8 bg-red-700/30">
             How I Work
           </div>
@@ -143,7 +146,7 @@ const HowIWork = () => {
         <div className="max-w-6xl mx-auto relative md:h-[1350px]">
 
           {/* Desktop title inside roadmap */}
-          <div data-aos="fade-up" className="hidden md:block md:absolute top-10 left-0 md:w-[420px] z-20">
+          <div data-reveal className="hidden md:block md:absolute top-10 left-0 md:w-[420px] z-20">
             <div className="inline-block border border-gray-300 rounded-full px-5 py-1.5 text-sm text-gray-600 font-bold mb-6 shadow-sm bg-white">
               The Process
             </div>
@@ -191,8 +194,8 @@ const HowIWork = () => {
             ))}
 
             <div
-              data-aos="fade-in"
-              data-aos-delay="600"
+              data-reveal="fade"
+              data-reveal-delay="600"
               className="hidden md:block absolute top-[1250px] left-[60%] text-3xl text-gray-600 rotate-6"
               style={{ fontFamily: 'cursive' }}
             >

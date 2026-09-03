@@ -1,5 +1,5 @@
 
-import footerImg from '../assets/footer/footer.png';
+import footerImg from '../assets/footer/footer.webp';
 
 const Footer = () => {
   const navLinks = ["Home", "About", "Portfolio", "Service", "Contact"];
@@ -75,6 +75,8 @@ const Footer = () => {
             {/* Profile Image */}
             <img
                 src={footerImg}
+                loading="lazy"
+                decoding="async"
                 alt="Selva Sivam Portrait"
                 className="w-64 h-64 md:w-80 md:h-80 lg:w-[450px] lg:h-[450px] object-contain drop-shadow-2xl mb-6"
             />

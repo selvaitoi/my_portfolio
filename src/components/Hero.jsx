@@ -1,7 +1,8 @@
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import heroImg from '../assets/hero/hero.png';
+import heroImg from '../assets/hero/hero.webp';
+import { useHeroImageRef } from '../context/heroImageContextValue';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,41 +10,40 @@ const Hero = () => {
   const containerRef = useRef(null);
   const imageRef = useRef(null);
   const textRef = useRef(null);
+  // Shared with Welcome, which animates this portrait into place on scroll.
+  const heroImageRef = useHeroImageRef();
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Scroll Parallax for Hero Image
-    gsap.to(imageRef.current, {
-      y: 100,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1.2,
-      }
-    });
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
 
-    // Scroll Parallax for Text Content (fades and moves up)
-    gsap.to(textRef.current, {
-      y: -50,
-      opacity: 0,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1.2,
-      }
-    });
+      // Parallax only for users who have not asked for reduced motion.
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const scrollTrigger = {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.2,
+        };
+
+        // Scroll Parallax for Hero Image
+        gsap.to(imageRef.current, { y: 100, ease: "none", scrollTrigger });
+
+        // Scroll Parallax for Text Content (fades and moves up)
+        gsap.to(textRef.current, { y: -50, opacity: 0, ease: "none", scrollTrigger });
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section 
       ref={containerRef}
       id="home"
-      className="relative w-full h-screen flex items-center justify-center"
+      className="relative w-full h-[100dvh] flex items-center justify-center"
     >
       <div className="relative z-[15] w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 h-full pt-20 pb-6 lg:pt-24 lg:pb-12">
         
@@ -84,6 +84,13 @@ const Hero = () => {
                 }
                 .animate-text-roll {
                   animation: text-roll 8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+                }
+                /* Rest on the first word rather than a half-scrolled frame. */
+                @media (prefers-reduced-motion: reduce) {
+                  .animate-text-roll {
+                    animation: none;
+                    transform: translateY(0%);
+                  }
                 }
               `}</style>
               <div className="animate-text-roll flex flex-col">
@@ -155,9 +162,10 @@ const Hero = () => {
 
         {/* RIGHT IMAGE */}
         <div ref={imageRef} className="w-full lg:w-[45%] flex justify-center items-center h-full z-10 pt-4 lg:pt-0 will-change-transform">
-          <img 
+          <img
             id="hero-image"
-            src={heroImg} 
+            ref={heroImageRef}
+            src={heroImg}
             alt="Selva Sivam - Software Engineer"
             className="w-full max-w-[280px] lg:max-w-xl max-h-[40vh] lg:max-h-[85vh] object-contain drop-shadow-xl pointer-events-none"
             loading="eager"
