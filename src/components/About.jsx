@@ -86,6 +86,8 @@ const About = () => {
             <img
               src={aboutImage}
               alt="About"
+              loading="lazy"
+              decoding="async"
               className="w-80 md:w-96 lg:w-[28rem] object-contain drop-shadow-2xl"
             />
           </div>

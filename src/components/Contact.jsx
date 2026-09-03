@@ -1,7 +1,30 @@
-import React from 'react';
+import { useState } from 'react';
 import contactBg from '../assets/contact/getintouch.avif';
 
+const CONTACT_EMAIL = 'contact.selvasivam@gmail.com';
+
 const ContactSection = () => {
+    const [form, setForm] = useState({ name: '', email: '', message: '' });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setForm((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const subject = `Portfolio enquiry from ${form.name || 'someone'}`;
+        // Blank line between the message and the sender's details keeps the
+        // mail body readable once the client renders it.
+        const body = `${form.message}\n\n—\nFrom: ${form.name}\nEmail: ${form.email}`;
+
+        window.location.href =
+            `mailto:${CONTACT_EMAIL}` +
+            `?subject=${encodeURIComponent(subject)}` +
+            `&body=${encodeURIComponent(body)}`;
+    };
+
     return (
         <div id="contact" className="relative min-h-[70vh] text-white font-sans flex items-center overflow-hidden [clip-path:inset(0)]">
 
@@ -24,15 +47,38 @@ const ContactSection = () => {
 
                     <div className="flex flex-col gap-10">
                         {/* Email */}
-                        <div className="hidden md:block">
+                        <div>
                             <p className="text-gray-400 text-sm mb-2">Email:</p>
-                            <p className="text-xl tracking-wide">contact.selvasivam@gmail.com</p>
+                            <a
+                                href="mailto:contact.selvasivam@gmail.com"
+                                className="text-lg md:text-xl tracking-wide break-all hover:text-gray-300 transition-colors"
+                            >
+                                contact.selvasivam@gmail.com
+                            </a>
                         </div>
 
                         {/* Phone */}
-                        <div className="hidden md:block">
+                        <div>
                             <p className="text-gray-400 text-sm mb-2">Phone:</p>
-                            <p className="text-xl tracking-wide">+91 7010044228</p>
+                            <a
+                                href="tel:+917010044228"
+                                className="text-lg md:text-xl tracking-wide hover:text-gray-300 transition-colors"
+                            >
+                                +91 7010044228
+                            </a>
+                        </div>
+
+                        {/* WhatsApp */}
+                        <div>
+                            <p className="text-gray-400 text-sm mb-2">WhatsApp:</p>
+                            <a
+                                href="https://wa.me/917010044228"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-lg md:text-xl tracking-wide hover:text-gray-300 transition-colors"
+                            >
+                                +91 7010044228
+                            </a>
                         </div>
 
 
@@ -65,23 +111,33 @@ const ContactSection = () => {
 
                 {/* Right Side: Contact Form */}
                 <div className="w-full lg:w-7/12 flex flex-col lg:pt-4">
-                    <form className="flex flex-col gap-8 w-full" onSubmit={(e) => e.preventDefault()}>
+                    <form className="flex flex-col gap-8 w-full" onSubmit={handleSubmit}>
                         
                         {/* Name and Email Row */}
                         <div className="flex flex-col md:flex-row gap-6 w-full">
                             <div className="flex flex-col gap-3 w-full md:w-1/2">
                                 <label className="text-sm text-gray-300 font-medium">Your Name</label>
-                                <input 
-                                    type="text" 
-                                    placeholder="Your full name" 
+                                <input
+                                    type="text"
+                                    name="name"
+                                    autoComplete="name"
+                                    required
+                                    value={form.name}
+                                    onChange={handleChange}
+                                    placeholder="Your full name"
                                     className="w-full bg-[#111] text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all placeholder:text-gray-600 border border-transparent"
                                 />
                             </div>
                             <div className="flex flex-col gap-3 w-full md:w-1/2">
                                 <label className="text-sm text-gray-300 font-medium">Email address</label>
-                                <input 
-                                    type="email" 
-                                    placeholder="Your email address" 
+                                <input
+                                    type="email"
+                                    name="email"
+                                    autoComplete="email"
+                                    required
+                                    value={form.email}
+                                    onChange={handleChange}
+                                    placeholder="Your email address"
                                     className="w-full bg-[#111] text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all placeholder:text-gray-600 border border-transparent"
                                 />
                             </div>
@@ -90,8 +146,12 @@ const ContactSection = () => {
                         {/* Message */}
                         <div className="flex flex-col gap-3 w-full">
                             <label className="text-sm text-gray-300 font-medium">Message</label>
-                            <textarea 
-                                placeholder="Write something...." 
+                            <textarea
+                                name="message"
+                                required
+                                value={form.message}
+                                onChange={handleChange}
+                                placeholder="Write something...."
                                 rows="7"
                                 className="w-full bg-[#111] text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all placeholder:text-gray-600 border border-transparent resize-none"
                             ></textarea>
